@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.namma.santhe.ledger.ui.home.HomeFragment"
+        android:label="Home">
+        <action
+            android:id="@+id/action_home_to_customers"
+            app:destination="@id/customerListFragment" />
+        <action
+            android:id="@+id/action_home_to_history"
+            app:destination="@id/transactionHistoryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/customerListFragment"
+        android:name="com.namma.santhe.ledger.ui.customers.CustomerListFragment"
+        android:label="Customers">
+        <action
+            android:id="@+id/action_customers_to_addCustomer"
+            app:destination="@id/addCustomerFragment" />
+        <action
+            android:id="@+id/action_customers_to_detail"
+            app:destination="@id/customerDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addCustomerFragment"
+        android:name="com.namma.santhe.ledger.ui.customers.AddCustomerFragment"
+        android:label="Add Customer" />
+
+    <fragment
+        android:id="@+id/customerDetailFragment"
+        android:name="com.namma.santhe.ledger.ui.customers.CustomerDetailFragment"
+        android:label="Customer Details">
+        <argument
+            android:name="customerId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_detail_to_credit"
+            app:destination="@id/addCreditFragment" />
+        <action
+            android:id="@+id/action_detail_to_payment"
+            app:destination="@id/addPaymentFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addCreditFragment"
+        android:name="com.namma.santhe.ledger.ui.transaction.AddCreditFragment"
+        android:label="Add Credit">
+        <argument
+            android:name="customerId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addPaymentFragment"
+        android:name="com.namma.santhe.ledger.ui.transaction.AddPaymentFragment"
+        android:label="Record Payment">
+        <argument
+            android:name="customerId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/transactionHistoryFragment"
+        android:name="com.namma.santhe.ledger.ui.transaction.TransactionHistoryFragment"
+        android:label="All Transactions" />
+
+    <fragment
+        android:id="@+id/reportsFragment"
+        android:name="com.namma.santhe.ledger.ui.reports.ReportsFragment"
+        android:label="Reports" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.namma.santhe.ledger.ui.settings.SettingsFragment"
+        android:label="Settings" />
+
+</navigation>

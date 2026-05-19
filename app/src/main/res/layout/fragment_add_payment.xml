@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_light">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/payment_green"
+        app:title="Record Payment"
+        app:titleTextColor="#FFFFFF"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationIconTint="#FFFFFF"/>
+
+    <!-- Customer info strip -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/payment_green"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="14dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvCustomerName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Customer Name"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/tvCurrentDue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pending: ₹0"
+                android:textColor="#CCFFFFFF"
+                android:textSize="13sp"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFullPayment"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="Full Pay"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="@color/payment_green"
+            app:cornerRadius="20dp"/>
+    </LinearLayout>
+
+    <!-- Amount display -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/card_white"
+        android:orientation="vertical"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/tvAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="₹0"
+            android:textSize="52sp"
+            android:textStyle="bold"
+            android:textColor="@color/payment_green"
+            android:gravity="center"
+            android:paddingTop="20dp"
+            android:paddingBottom="8dp"
+            android:paddingHorizontal="16dp"/>
+
+        <TextView
+            android:id="@+id/btnClear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CLEAR"
+            android:textColor="@color/payment_green"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:gravity="end"
+            android:paddingEnd="20dp"
+            android:paddingBottom="8dp"
+            android:background="?attr/selectableItemBackground"/>
+    </LinearLayout>
+
+    <!-- Numpad -->
+    <include
+        android:id="@+id/numpad"
+        layout="@layout/layout_numpad"/>
+
+    <!-- Note field -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Note (optional)"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences"
+            android:maxLines="2"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Save Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSavePayment"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Record Payment"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:backgroundTint="@color/payment_green"
+        app:cornerRadius="0dp"/>
+
+</LinearLayout>
