@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.namma.santhe.ledger.adapters.TransactionAdapter
 import com.namma.santhe.ledger.databinding.FragmentTransactionHistoryBinding
 import com.namma.santhe.ledger.viewmodel.TransactionViewModel
@@ -30,6 +31,7 @@ class TransactionHistoryFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         adapter = TransactionAdapter()
+        binding.rvTransactions.layoutManager = LinearLayoutManager(requireContext())
         binding.rvTransactions.adapter = adapter
 
         viewModel.allTransactions.observe(viewLifecycleOwner) { transactions ->

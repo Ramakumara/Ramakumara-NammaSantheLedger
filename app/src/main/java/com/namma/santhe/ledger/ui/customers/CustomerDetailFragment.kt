@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.namma.santhe.ledger.adapters.TransactionAdapter
 import com.namma.santhe.ledger.databinding.FragmentCustomerDetailBinding
 import com.namma.santhe.ledger.utils.CurrencyUtils
@@ -44,6 +45,7 @@ class CustomerDetailFragment : Fragment() {
         transactionViewModel.loadCustomer(customerId)
 
         adapter = TransactionAdapter()
+        binding.rvTransactions.layoutManager = LinearLayoutManager(requireContext())
         binding.rvTransactions.adapter = adapter
         binding.rvTransactions.isNestedScrollingEnabled = false
 

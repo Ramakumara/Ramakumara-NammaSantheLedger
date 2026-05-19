@@ -8,6 +8,7 @@ import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.namma.santhe.ledger.R
 import com.namma.santhe.ledger.adapters.CustomerAdapter
 import com.namma.santhe.ledger.databinding.FragmentCustomerListBinding
@@ -58,6 +59,7 @@ class CustomerListFragment : Fragment() {
                 )
             }
         )
+        binding.rvCustomers.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCustomers.adapter = adapter
         binding.rvCustomers.setHasFixedSize(false)
     }
